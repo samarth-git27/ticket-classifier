@@ -1,18 +1,12 @@
 """
 OpenAI service for ticket classification.
-
-This module is responsible for:
-- Connecting to the OpenAI API
-- Sending prompts
-- Receiving structured JSON responses
-- Handling API errors gracefully
 """
 
 import json
 import os
 
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import AuthenticationError, OpenAI
 
 from app.prompts import SYSTEM_PROMPT, USER_PROMPT_TEMPLATE
 
@@ -22,30 +16,24 @@ load_dotenv()
 # Read API key
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
+# Debug (safe)
+if OPENAI_API_KEY:
+    print(f"Loaded API Key: {OPENAI_API_KEY[:12]}...")
+else:
+    print("OPENAI_API_KEY not found!")
+
 if not OPENAI_API_KEY:
     raise ValueError(
-        "OPENAI_API_KEY not found. Please add it to your .env file."
+        "OPENAI_API_KEY not found in .env file."
     )
 
-# Initialize OpenAI client
+# Initialize client
 client = OpenAI(api_key=OPENAI_API_KEY)
 
 
 def classify_email(email_id: str, title: str, body: str) -> dict:
     """
-    Classifies an email using OpenAI.
-
-    Args:
-        email_id: Unique email identifier
-        title: Email subject
-        body: Email content
-
-    Returns:
-        Dictionary containing:
-        {
-            "category": "...",
-            "confidence": 0.95
-        }
+    Sends the email to OpenAI for classification.
     """
 
     user_prompt = USER_PROMPT_TEMPLATE.format(
@@ -77,7 +65,15 @@ def classify_email(email_id: str, title: str, body: str) -> dict:
 
         return result
 
+    except AuthenticationError as e:
+        print("\n========== OPENAI AUTH ERROR ==========")
+        print(e)
+        print("=======================================\n")
+        raise
+
     except Exception as e:
-        raise RuntimeError(
-            f"OpenAI classification failed: {str(e)}"
-        )
+        print("\n========== OPENAI ERROR ==========")
+        print(type(e))
+        print(e)
+        print("==================================\n")
+        raise
