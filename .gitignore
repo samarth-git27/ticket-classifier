@@ -1,20 +1,16 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-
-# Virtual Environment
+# Virtual environment
+.venv/
 venv/
 
-# Environment Variables
+# Environment variables
 .env
 
-# Database
-storage/*.db
+# Python cache
+__pycache__/
+*.pyc
+
+# SQLite database
+storage/tickets.db
 
 # IDE
 .vscode/
-
-# OS Files
-.DS_Store
-Thumbs.db
