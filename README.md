@@ -1,60 +1,60 @@
-::: {align="center"}
 # 🎫 AI Ticket Classifier
 
-### *Intelligent Email Ticket Classification API powered by FastAPI, OpenAI & SQLite*
+> **An AI-powered ticket classification API built with FastAPI, OpenAI,
+> SQLAlchemy and SQLite.**
 
-```{=html}
-<p align="center">
-```
-`<img src="https://img.shields.io/badge/Python-3.13-blue?style=for-the-badge&logo=python"/>`{=html}
-`<img src="https://img.shields.io/badge/FastAPI-0.115-009688?style=for-the-badge&logo=fastapi"/>`{=html}
-`<img src="https://img.shields.io/badge/OpenAI-LLM-black?style=for-the-badge&logo=openai"/>`{=html}
-`<img src="https://img.shields.io/badge/SQLAlchemy-ORM-red?style=for-the-badge"/>`{=html}
-`<img src="https://img.shields.io/badge/SQLite-Database-blue?style=for-the-badge&logo=sqlite"/>`{=html}
-`<img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge"/>`{=html}
-```{=html}
-</p>
-```
-A production-style REST API that automatically classifies incoming
-customer support emails using an LLM and enriches them with
-deterministic business rules such as priority, assigned team, and
-recommended action.
-:::
+![Python](https://img.shields.io/badge/Python-3.13-blue?style=flat-square&logo=python)
+![FastAPI](https://img.shields.io/badge/FastAPI-Framework-009688?style=flat-square&logo=fastapi)
+![OpenAI](https://img.shields.io/badge/OpenAI-LLM-black?style=flat-square&logo=openai)
+![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=flat-square&logo=sqlite)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
 ------------------------------------------------------------------------
 
-# ✨ Features
+## 📌 Overview
 
--   🤖 AI-powered email classification
--   ⚡ FastAPI REST API
--   🗄 SQLite persistence
--   🧠 OpenAI integration
--   📦 SQLAlchemy ORM
--   ✅ Pydantic validation
--   📊 Confidence score
--   🚦 Business-rule based priority
--   👥 Automatic team assignment
--   📖 Interactive Swagger UI
+AI Ticket Classifier automatically classifies customer support emails
+into predefined categories using a Large Language Model (LLM). It
+enriches the prediction with business rules such as priority, assigned
+team, and recommended action before storing everything in SQLite.
 
 ------------------------------------------------------------------------
 
-# 🏗 Architecture
+## ✨ Features
 
-``` text
-Client
-   │
-   ▼
-FastAPI
-   │
-   ├─────────────► OpenAI
-   │                 │
-   │◄────────────────┘
-   │
-Business Rules
-   │
-SQLite Database
-   │
-API Response
+-   AI-powered email classification
+-   FastAPI REST API
+-   OpenAI integration
+-   SQLAlchemy ORM
+-   SQLite database
+-   Swagger UI
+-   Confidence score
+-   Business-rule engine
+-   Automatic team assignment
+-   Input validation using Pydantic
+
+------------------------------------------------------------------------
+
+# 🏗️ Architecture
+
+``` mermaid
+flowchart TD
+A[Incoming Email]
+B[FastAPI]
+C[Prompt Builder]
+D[OpenAI]
+E[Category + Confidence]
+F[Business Rules]
+G[(SQLite)]
+H[JSON Response]
+
+A-->B
+B-->C
+C-->D
+D-->E
+E-->F
+F-->G
+G-->H
 ```
 
 ------------------------------------------------------------------------
@@ -63,19 +63,17 @@ API Response
 
 ``` text
 ticket-classifier/
-│
 ├── app/
-│   ├── main.py
-│   ├── routes.py
 │   ├── classifier.py
+│   ├── database.py
+│   ├── main.py
+│   ├── models.py
 │   ├── priority.py
 │   ├── prompts.py
-│   ├── models.py
+│   ├── routes.py
 │   ├── schemas.py
-│   ├── database.py
 │   └── services/
 │       └── llm_service.py
-│
 ├── storage/
 ├── requirements.txt
 ├── README.md
@@ -84,17 +82,17 @@ ticket-classifier/
 
 ------------------------------------------------------------------------
 
-# 🛠 Tech Stack
+## ⚙️ Tech Stack
 
-  Layer        Technology
-  ------------ -------------
+  Component    Technology
+  ------------ ------------
   Backend      FastAPI
-  AI           OpenAI API
+  AI           OpenAI
   ORM          SQLAlchemy
   Database     SQLite
   Validation   Pydantic
   Server       Uvicorn
-  Language     Python 3.13
+  Language     Python
 
 ------------------------------------------------------------------------
 
@@ -103,27 +101,19 @@ ticket-classifier/
 ``` bash
 git clone https://github.com/yourusername/ticket-classifier.git
 cd ticket-classifier
+
 python -m venv .venv
-```
 
-Activate environment
-
-Windows
-
-``` powershell
+# Windows
 .venv\Scripts\activate
-```
 
-Install dependencies
-
-``` bash
 pip install -r requirements.txt
 ```
 
 Create `.env`
 
 ``` env
-OPENAI_API_KEY=your_api_key_here
+OPENAI_API_KEY=your_api_key
 ```
 
 Run
@@ -132,15 +122,17 @@ Run
 python -m uvicorn app.main:app --reload
 ```
 
+Open Swagger:
+
+    http://127.0.0.1:8000/docs
+
 ------------------------------------------------------------------------
 
 # 📡 API
 
-## Health
+## Health Check
 
-    GET /
-
-Response
+`GET /`
 
 ``` json
 {
@@ -151,9 +143,9 @@ Response
 
 ## Classify Ticket
 
-    POST /api/v1/classify
+`POST /api/v1/classify`
 
-Example
+Request
 
 ``` json
 {
@@ -163,7 +155,7 @@ Example
 }
 ```
 
-Example Response
+Response
 
 ``` json
 {
@@ -178,30 +170,29 @@ Example Response
 
 ------------------------------------------------------------------------
 
-# 🧠 AI Workflow
+# 🧠 Classification Pipeline
 
 ``` mermaid
-flowchart TD
+sequenceDiagram
+participant User
+participant API
+participant LLM
+participant Rules
+participant DB
 
-A[Incoming Email]
-B[Prompt Builder]
-C[OpenAI]
-D[Category + Confidence]
-E[Business Rules]
-F[SQLite]
-G[JSON Response]
-
-A-->B
-B-->C
-C-->D
-D-->E
-E-->F
-F-->G
+User->>API: POST Email
+API->>LLM: Classification Prompt
+LLM-->>API: Category + Confidence
+API->>Rules: Apply Business Rules
+Rules-->>API: Priority + Team + Action
+API->>DB: Save Ticket
+DB-->>API: Stored Record
+API-->>User: JSON Response
 ```
 
 ------------------------------------------------------------------------
 
-# 📊 Category Mapping
+# 📊 Ticket Categories
 
   Category               Priority
   ---------------------- ----------
@@ -216,45 +207,53 @@ F-->G
 
 ------------------------------------------------------------------------
 
-# 📖 Swagger
+# 🗄️ Database
 
-    http://127.0.0.1:8000/docs
+Each processed ticket stores:
+
+-   Email ID
+-   Title
+-   Body
+-   Category
+-   Confidence
+-   Priority
+-   Assigned Team
+-   Recommended Action
+-   Status
+-   Timestamp
 
 ------------------------------------------------------------------------
 
-# 🔮 Future Improvements
+# 🛣️ Roadmap
 
 -   JWT Authentication
--   PostgreSQL
--   Docker Support
--   CI/CD
+-   PostgreSQL Support
+-   Docker Deployment
 -   Unit Tests
--   Kubernetes Deployment
+-   CI/CD
 -   Admin Dashboard
 -   Analytics
+-   Monitoring
 
 ------------------------------------------------------------------------
 
 # 🤝 Contributing
 
-Fork the repository.
-
-Create a feature branch.
-
-Commit your changes.
-
-Open a Pull Request.
+1.  Fork the repository.
+2.  Create a feature branch.
+3.  Commit your changes.
+4.  Push your branch.
+5.  Open a Pull Request.
 
 ------------------------------------------------------------------------
 
-# 📜 License
+# 📄 License
 
-This project is released under the MIT License.
+Licensed under the MIT License.
 
 ------------------------------------------------------------------------
 
-::: {align="center"}
-### ⭐ If you found this project useful, consider giving it a star!
+## 👨‍💻 Author
 
-Built with ❤️ using **FastAPI**, **OpenAI**, **SQLite**, and **Python**.
-:::
+Built as an AI engineering project using FastAPI, OpenAI, SQLAlchemy,
+and SQLite.
